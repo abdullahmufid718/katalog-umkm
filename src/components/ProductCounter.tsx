@@ -9,12 +9,10 @@ function ProductCounter() {
     }
 
     function handleDecrement() {
-        // TODO 2: Kurangi quantity sebanyak 1, tetapi cegah agar nilai tidak kurang dari 1
         setQuantity((prev) => (prev > 1 ? prev - 1 : 1))
     }
 
     function handleReset() {
-        // TODO 3: Kembalikan nilai quantity ke angka 1
         setQuantity(1)
     }
 

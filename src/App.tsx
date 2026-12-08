@@ -1,6 +1,9 @@
 import './App.css'
 import ProductList from './components/ProductList'
 import { products } from './data/product'
+import MerchantList from './components/MerchantList'
+import { merchants } from './data/merchant'
+import ProductCounter from './components/ProductCounter'
 
 function App() {
 
@@ -13,6 +16,11 @@ function App() {
 
       {/* TODO: Render komponen ProductList dan kirimkan data products lewat props */}
       <ProductList products={products} />
+      <section>
+        <h2>Direktori Mitra UMKM</h2>
+        <MerchantList merchants={merchants} />
+        <ProductCounter />
+      </section>
     </main>
   )
 }

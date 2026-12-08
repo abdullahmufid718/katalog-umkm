@@ -31,6 +31,10 @@ function ProductCard({ product }: ProductCardProps) {
             <p>
                 <small>UMKM: {product.merchant_name}</small>
             </p>
+
+            <p className="product-sku">
+                <small>Kode SKU: {product.sku}</small>
+            </p>
         </article>
     )
 }

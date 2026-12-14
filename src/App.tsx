@@ -3,6 +3,7 @@ import ProductList from './components/ProductList'
 import { products } from './data/product'
 import MerchantList from './components/MerchantList'
 import { merchants } from './data/merchant'
+import SimpleFormPreview from './components/SimpleFormPreview'
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
       <section>
         <h2>Direktori Mitra UMKM</h2>
         <MerchantList merchants={merchants} />
+        <SimpleFormPreview />
       </section>
     </main>
   )

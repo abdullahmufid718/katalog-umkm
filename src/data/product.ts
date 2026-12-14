@@ -5,6 +5,7 @@ export const products: Product[] = [
     {
         id: 1,
         name: 'Keripik Tempe Original',
+        sku: 'SKU-001',
         description: 'Keripik tempe renyah tanpa pengawet, kemasan 250 gram.',
         price: 18000,
         stock: 120,
@@ -16,6 +17,7 @@ export const products: Product[] = [
     {
         id: 5,
         name: 'Kerudung Segi Empat Motif',
+        sku: 'SKU-002',
         description: 'Kerudung voal segi empat, motif bunga.',
         price: 65000,
         stock: 0, // Stok habis untuk menguji tampilan conditional rendering
@@ -27,6 +29,7 @@ export const products: Product[] = [
     {
         id: 3,
         name: 'Brownies Kukus Cokelat',
+        sku: 'SKU-003',
         description: 'Brownies kukus lembut, satu loyang isi 8 potong.',
         price: 35000,
         stock: 25,

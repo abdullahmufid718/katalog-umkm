@@ -15,7 +15,7 @@ function MerchantList({ merchants }: MerchantListProps) {
     const openCount = merchants.filter((merchant) => merchant.is_open).length
 
     return (
-        <section>
+        <section className="merchant-section">
             <p className="merchant-summary">
                 Menampilkan {merchants.length} mitra ({openCount} sedang buka)
             </p>

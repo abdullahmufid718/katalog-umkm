@@ -18,11 +18,35 @@ function ProductCounter() {
 
     return (
         <div className="counter-box">
-            <p>Jumlah Pesanan: <strong>{quantity}</strong></p>
-            <div style={{ display: 'flex', gap: '8px' }}>
-                <button type="button" onClick={handleDecrement}>-</button>
-                <button type="button" onClick={handleIncrement}>+</button>
-                <button type="button" onClick={handleReset}>Reset</button>
+            <p className="counter-label">
+                Jumlah Pesanan: <strong>{quantity}</strong>
+            </p>
+            <div className="counter-controls">
+                <button
+                    type="button"
+                    className="counter-btn"
+                    onClick={handleDecrement}
+                    disabled={quantity <= 1}
+                    aria-label="Kurangi jumlah"
+                >
+                    −
+                </button>
+                <button
+                    type="button"
+                    className="counter-btn"
+                    onClick={handleIncrement}
+                    aria-label="Tambah jumlah"
+                >
+                    +
+                </button>
+                <button
+                    type="button"
+                    className="counter-btn counter-btn--reset"
+                    onClick={handleReset}
+                    disabled={quantity === 1}
+                >
+                    Reset
+                </button>
             </div>
         </div>
     )

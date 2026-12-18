@@ -1,7 +1,4 @@
-import MerchantList from "./components/MerchantList";
-import ProductCounter from "./components/ProductCounter";
-import { merchants } from "./data/merchant";
-import ProductsPage from "./pages/ProductsPage";
+
 
 function App() {
   return (
@@ -13,11 +10,7 @@ function App() {
         <p>Menampilkan produk pilihan lokal</p>
       </header>
 
-      <ProductsPage />
 
-      <MerchantList merchants={merchants} />
-
-      <ProductCounter />
     </main>
   );
 }

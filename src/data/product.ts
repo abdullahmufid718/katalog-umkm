@@ -39,3 +39,4 @@ export const products: Product[] = [
         created_at: '2026-01-20T10:00:00Z',
     },
 ]
+

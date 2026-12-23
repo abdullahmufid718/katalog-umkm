@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../types/product";
 import getProducts from "../api/product";
+// src/pages/ProductsPage.tsx
+import { useEffect, useState } from "react";
+import type { Product } from "../types/product";
+import { API_URL } from "../config";
 import ProductList from "../components/ProductList";
 
 export default function ProductsPage() {
@@ -53,6 +57,9 @@ export default function ProductsPage() {
     return (
         <section>
             <p>Menampilkan {products.length} produk dari server</p>
+            <p className="products-summary">
+                Menampilkan {products.length} produk dari server
+            </p>
             <ProductList products={products} />
         </section>
     );

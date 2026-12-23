@@ -4,7 +4,12 @@ interface StatusBadgeProps {
 }
 
 function StatusBadge({ label, variant }: StatusBadgeProps) {
-    return <span className={`status-badge badge-${variant}`}>{label}</span>
+    return (
+        <span className={`status-badge badge-${variant}`}>
+            <span className="status-badge-dot" aria-hidden="true" />
+            {label}
+        </span>
+    )
 }
 
 export default StatusBadge

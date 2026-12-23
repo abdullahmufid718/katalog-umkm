@@ -97,6 +97,15 @@ function MerchantCard({
         setIsEditing(false)
     }
 
+    const ratingClass =
+        merchant.rating >= 4.5
+            ? 'merchant-rating rating-high'
+            : merchant.rating >= 4.0
+              ? 'merchant-rating rating-mid'
+              : merchant.rating > 0
+                ? 'merchant-rating rating-low'
+                : 'merchant-rating'
+
     return (
         <article className="merchant-card">
             {isEditing ? (

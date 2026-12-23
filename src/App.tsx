@@ -2,6 +2,7 @@
 import { Routes, Route, Link } from 'react-router-dom'
 import ProductsPage from './pages/ProductsPage'
 import MerchantPage from './pages/MerchantPage'
+import './styles/marketplace.css'
 
 // Halaman Tentang Kami
 function AboutPage() {

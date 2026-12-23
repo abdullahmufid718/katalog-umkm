@@ -53,63 +53,64 @@ export default function MerchantPage() {
     ).length
 
     return (
-        <section className="merchant-page">
-            <div className="merchant-hero">
-                <div>
-                    <span className="merchant-eyebrow">
-                        UMKM MANAGEMENT
-                    </span>
+        <><div className="merchant-page"></div>
+            <section className="merchant-page">
+                <div className="merchant-hero">
+                    <div>
+                        <span className="merchant-eyebrow">
+                            UMKM MANAGEMENT
+                        </span>
 
-                    <h1>Direktori Mitra UMKM</h1>
+                        <h1>Direktori Mitra UMKM</h1>
 
-                    <p>
-                        Kelola dan pantau seluruh mitra UMKM
-                        dalam satu tempat.
-                    </p>
+                        <p>
+                            Kelola dan pantau seluruh mitra UMKM
+                            dalam satu tempat.
+                        </p>
+                    </div>
+
+                    <div className="merchant-hero-icon">🏪</div>
                 </div>
 
-                <div className="merchant-hero-icon">🏪</div>
-            </div>
+                <div className="merchant-stat-grid">
+                    <div className="merchant-stat-card">
+                        <span>Total Mitra</span>
+                        <strong>{merchants.length}</strong>
+                        <small>Mitra terdaftar</small>
+                    </div>
 
-            <div className="merchant-stat-grid">
-                <div className="merchant-stat-card">
-                    <span>Total Mitra</span>
-                    <strong>{merchants.length}</strong>
-                    <small>Mitra terdaftar</small>
+                    <div className="merchant-stat-card">
+                        <span>Sedang Buka</span>
+                        <strong>{openCount}</strong>
+                        <small>Mitra aktif beroperasi</small>
+                    </div>
+
+                    <div className="merchant-stat-card">
+                        <span>Sedang Tutup</span>
+                        <strong>{merchants.length - openCount}</strong>
+                        <small>Mitra tidak beroperasi</small>
+                    </div>
                 </div>
 
-                <div className="merchant-stat-card">
-                    <span>Sedang Buka</span>
-                    <strong>{openCount}</strong>
-                    <small>Mitra aktif beroperasi</small>
-                </div>
+                {errorMessage && (
+                    <div className="merchant-alert merchant-alert-error">
+                        ⚠ {errorMessage}
+                    </div>
+                )}
 
-                <div className="merchant-stat-card">
-                    <span>Sedang Tutup</span>
-                    <strong>{merchants.length - openCount}</strong>
-                    <small>Mitra tidak beroperasi</small>
-                </div>
-            </div>
-
-            {errorMessage && (
-                <div className="merchant-alert merchant-alert-error">
-                    ⚠ {errorMessage}
-                </div>
-            )}
-
-            {isLoading ? (
-                <div className="merchant-loading">
-                    <span className="merchant-spinner" />
-                    <p>Sedang memuat data mitra...</p>
-                </div>
-            ) : errorMessage && merchants.length === 0 ? (
-                <div className="merchant-empty">
-                    <h3>Data belum dapat ditampilkan</h3>
-                    <p>{errorMessage}</p>
-                </div>
-            ) : (
-                <MerchantList merchants={merchants} />
-            )}
-        </section>
+                {isLoading ? (
+                    <div className="merchant-loading">
+                        <span className="merchant-spinner" />
+                        <p>Sedang memuat data mitra...</p>
+                    </div>
+                ) : errorMessage && merchants.length === 0 ? (
+                    <div className="merchant-empty">
+                        <h3>Data belum dapat ditampilkan</h3>
+                        <p>{errorMessage}</p>
+                    </div>
+                ) : (
+                    <MerchantList merchants={merchants} />
+                )}
+            </section></>
     )
 }

@@ -24,7 +24,7 @@ function ProductCard({ product }: ProductCardProps) {
             </p>
 
             {/* TODO 2: Gunakan ternary operator: jika isOutOfStock bernilai true,
-          tampilkan teks 'Stok habis', selain itu tampilkan `Stok: ${product.stock}` */}
+  tampilkan teks 'Stok habis', selain itu tampilkan `Stok: ${product.stock}` */}
             <p className={isOutOfStock ? "stock-warning" : ""}>
                 {isOutOfStock ? 'Stok habis' : `Stok: ${product.stock}`}</p>
 

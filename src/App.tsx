@@ -56,7 +56,7 @@ function App() {
         <Route path="/about" element={<AboutPage />} />
       </Routes>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;

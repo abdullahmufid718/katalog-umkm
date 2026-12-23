@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import type { Product } from "../types/product";
+import getProducts from "../api/product";
 // src/pages/ProductsPage.tsx
 import { useEffect, useState } from "react";
 import type { Product } from "../types/product";
@@ -14,12 +17,7 @@ export default function ProductsPage() {
 
         async function loadData() {
             try {
-                const response = await fetch(`${API_URL}/products`);
-                if (!response.ok) {
-                    throw new Error(`Permintaan gagal dengan status ${response.status}`);
-                }
-
-                const data: Product[] = await response.json();
+                const data = await getProducts();
 
                 if (!ignore) {
                     setProducts(data);
@@ -58,6 +56,7 @@ export default function ProductsPage() {
 
     return (
         <section>
+            <p>Menampilkan {products.length} produk dari server</p>
             <p className="products-summary">
                 Menampilkan {products.length} produk dari server
             </p>

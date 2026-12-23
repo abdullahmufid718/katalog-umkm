@@ -1,3 +1,4 @@
+
 export type MerchantTier = 'reguler' | 'unggulan' | 'verified'
 
 export interface Merchant {
@@ -5,11 +6,12 @@ export interface Merchant {
     name: string
     city: string
     tier: MerchantTier
-    /** Skala 1.0 - 5.0 */
     rating: number
     is_open: boolean
-    /** Dalam Rupiah; 0 berarti tanpa minimal order */
     min_order: number
-    /** Opsional: tidak semua mitra punya promo */
     promo_text?: string
 }
+
+export type CreateMerchantInput = Omit<Merchant, 'id'>
+
+export type UpdateMerchantInput = Partial<CreateMerchantInput>

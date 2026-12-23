@@ -29,7 +29,12 @@ function ProductCard({ product }: ProductCardProps) {
                 {isOutOfStock ? 'Stok habis' : `Stok: ${product.stock}`}</p>
 
             <p>
-                <small>UMKM: {product.merchant_name}</small>
+                <small><p className="product-merchant">
+                    UMKM:{" "}
+                    <a href="/merchant">
+                        {product.merchant_name}
+                    </a>
+                </p></small>
             </p>
 
             <p className="product-sku">

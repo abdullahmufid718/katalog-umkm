@@ -15,9 +15,10 @@ export async function createProduct(
         method: 'POST',
         url: "/products",
         data: {
-             ...input, 
-             created_at: new Date().toISOString(),
-             id: Math.floor(Math.random() * 99999),
+            ...input,
+            created_at: new Date().toISOString(),
+            id: Math.floor(Math.random() * 99999),
         },
     });
 }
+

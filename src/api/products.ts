@@ -48,3 +48,10 @@ export async function deleteProduct(id: number): Promise<void> {
         url: `/products/${id}`,
     })
 }
+
+export async function getProduct(id: number): Promise<Product> {
+    return request<Product>({
+        method: 'GET',
+        url: `/products/${id}`,
+    })
+}

@@ -1,10 +1,17 @@
-import { useEffect, useState } from "react";
-import type { Product } from "../types/product";
-import getProducts from "../api/product";
 // src/pages/ProductsPage.tsx
 import { useEffect, useState } from "react";
-import type { Product } from "../types/product";
-import { API_URL } from "../config";
+import type {
+    CreateProductInput,
+    Product,
+    UpdateProductInput,
+} from "../types/product";
+import {
+    createProduct,
+    deleteProduct,
+    getProducts,
+    updateProduct,
+} from "../api/products";
+import ProductForm from "../components/ProductForm";
 import ProductList from "../components/ProductList";
 
 export default function ProductsPage() {
@@ -44,6 +51,27 @@ export default function ProductsPage() {
         };
     }, []);
 
+    async function handleCreateProduct(input: CreateProductInput) {
+        const newProduct = await createProduct(input);
+        setProducts((current) => [...current, newProduct]);
+    }
+
+    async function handleDeleteProduct(id: number) {
+        try {
+            await deleteProduct(id);
+            setProducts((current) => current.filter((p) => p.id !== id));
+        } catch (error) {
+            alert(error instanceof Error ? error.message : "Gagal menghapus produk");
+        }
+    }
+
+    async function handleSaveProduct(id: number, input: UpdateProductInput) {
+        const updatedProduct = await updateProduct(id, input);
+        setProducts((current) =>
+            current.map((p) => (p.id === id ? updatedProduct : p)),
+        );
+    }
+
     if (isLoading)
         return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
 
@@ -56,11 +84,16 @@ export default function ProductsPage() {
 
     return (
         <section>
-            <p>Menampilkan {products.length} produk dari server</p>
+            <ProductForm onSubmit={handleCreateProduct} />
+            <hr className="section-divider" />
             <p className="products-summary">
                 Menampilkan {products.length} produk dari server
             </p>
-            <ProductList products={products} />
+            <ProductList
+                products={products}
+                onDelete={handleDeleteProduct}
+                onSave={handleSaveProduct}
+            />
         </section>
     );
 }

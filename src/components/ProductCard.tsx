@@ -1,10 +1,11 @@
 import { useState } from "react";
 import type { Product, UpdateProductInput } from "../types/product";
+import { Link } from 'react-router-dom'
 
 type ProductCardProps = {
     product: Product;
-    onDelete: (id: number) => void;
-    onSave: (
+    onDelete?: (id: number) => void;
+    onSave?: (
         id: number,
         input: UpdateProductInput
     ) => Promise<void>;
@@ -25,6 +26,8 @@ export default function ProductCard({
     const [errorMessage, setErrorMessage] = useState("");
 
     async function handleSave() {
+        if (!onSave) return;
+
         if (!name.trim() || !description.trim()) {
             setErrorMessage("Nama dan deskripsi wajib diisi.");
             return;
@@ -110,10 +113,6 @@ export default function ProductCard({
                     >
                         {isSaving ? "Menyimpan..." : "Simpan Perubahan"}
                     </button>
-            {/* TODO 2: Gunakan ternary operator: jika isOutOfStock bernilai true,
-  tampilkan teks 'Stok habis', selain itu tampilkan `Stok: ${product.stock}` */}
-            <p className={isOutOfStock ? "stock-warning" : ""}>
-                {isOutOfStock ? 'Stok habis' : `Stok: ${product.stock}`}</p>
 
                     <button
                         onClick={() => setIsEditing(false)}
@@ -124,19 +123,27 @@ export default function ProductCard({
                 </div>
             ) : (
                 <div>
-                    <h3>{product.name}</h3>
+                    <h3>
+                        <Link to={`/products/${product.id}`} style={{ textDecoration: 'none', color: '#2b6cb0' }}>
+                            {product.name}
+                        </Link>
+                    </h3>
                     <p>{product.description}</p>
                     <p>Rp {product.price.toLocaleString("id-ID")}</p>
                     <p>Stok: {product.stock}</p>
                     <p>UMKM: {product.merchant_name}</p>
 
-                    <button onClick={() => setIsEditing(true)}>
-                        Edit
-                    </button>
+                    {onSave && (
+                        <button onClick={() => setIsEditing(true)}>
+                            Edit
+                        </button>
+                    )}
 
-                    <button onClick={() => onDelete(product.id)}>
-                        Hapus
-                    </button>
+                    {onDelete && (
+                        <button onClick={() => onDelete(product.id)}>
+                            Hapus
+                        </button>
+                    )}
                 </div>
             )}
         </div>

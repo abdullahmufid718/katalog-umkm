@@ -1,26 +1,34 @@
-//src/components/ProductList.tsx
-import type { Product } from '../types/product'
+
+import type { Product, UpdateProductInput } from '../types/product'
 import ProductCard from './ProductCard'
 
 interface ProductListProps {
     products: Product[]
+    onDelete?: (id: number) => Promise<void>
+    onSave?: (id: number, input: UpdateProductInput) => Promise<void>
 }
 
-function ProductList({ products }: ProductListProps) {
-    // 1.Tangani kondisi jika daftar produk kosong (Empty State)
+export default function ProductList({
+    products,
+    onDelete,
+    onSave,
+}: ProductListProps) {
+
+    // Jika belum ada produk
     if (products.length === 0) {
-        return <p className="empty-message">Belum ada produk untuk ditampilkan.</p>
+        return <p className="empty-message">Belum ada data produk</p>
     }
 
-    // 2. Lakukan perulangan list rendering dengan .map()
     return (
         <div className="product-list">
             {products.map((product) => (
-                // ATURAN PENTING: Atribut 'key' wajib ada dan harus unik!
-                <ProductCard key={product.id} product={product} />
+                <ProductCard
+                    key={product.id}
+                    product={product}
+                    onDelete={onDelete}
+                    onSave={onSave}
+                />
             ))}
         </div>
-    )
+    );
 }
-
-export default ProductList
